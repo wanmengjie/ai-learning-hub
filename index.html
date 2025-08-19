@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI学习资源中心 | 每日必看</title>
+    <meta name="description" content="AI学习资源聚合平台，包含量子位、机器之心、OpenAI等前沿资讯，AI工具发现，播客推荐，助力AI学习者跟进最新动态">
+    <meta name="keywords" content="AI学习,人工智能,机器学习,深度学习,量子位,机器之心,OpenAI,ChatGPT,AI工具">
+    <meta property="og:title" content="AI学习资源中心">
+    <meta property="og:description" content="一站式AI学习资源聚合平台，每日跟进前沿动态">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --background: #f8fafc;
+            --card-background: #ffffff;
+            --text-primary: #2d3748;
+            --text-secondary: #718096;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --background: #1a202c;
+            --card-background: #2d3748;
+            --text-primary: #f7fafc;
+            --text-secondary: #a0aec0;
+            --border-color: #4a5568;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="20" cy="20" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="30" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .quick-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .quick-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .section {
+            background: var(--card-background);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .section-icon {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .resource-grid {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .resource-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            background: var(--background);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .resource-item:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .resource-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .resource-info {
+            flex: 1;
+        }
+
+        .resource-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .resource-desc {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .resource-item:hover .resource-desc {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .checklist {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--card-background);
+            border-radius: 15px;
+            padding: 1rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            max-width: 250px;
+            z-index: 100;
+        }
+
+        .checklist-toggle {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .checklist-items {
+            display: none;
+        }
+
+        .checklist.active .checklist-items {
+            display: block;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .checklist-item input {
+            margin-right: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .sections {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .checklist {
+                position: relative;
+                bottom: auto;
+                right: auto;
+                margin: 2rem 0;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+        <h1>🤖 AI学习资源中心</h1>
+        <p>每日必看 · 保持前沿 · 持续学习</p>
+    </div>
+
+    <div class="container">
+        <div class="quick-actions">
+            <button class="quick-btn" onclick="openAllNews()">📰 打开所有新闻</button>
+            <button class="quick-btn" onclick="openAllTools()">🛠️ 打开所有工具</button>
+            <button class="quick-btn" onclick="openAllSocial()">🐦 打开社交媒体</button>
+            <button class="quick-btn" onclick="resetChecklist()">✅ 重置检查清单</button>
+        </div>
+
+        <div class="sections">
+            <!-- 工具插件 -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">🔧</span>
+                    <h2 class="section-title">必备工具插件</h2>
+                </div>
+                <div class="resource-grid">
+                    <a href="https://immersivetranslate.com/" class="resource-item" target="_blank">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234F46E5'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/></svg>" class="resource-icon" alt="翻译">
+                        <div class="resource-info">
+                            <div class="resource-name">沉浸式翻译</div>
+                            <div class="resource-desc">AI论文、网页双语翻译神器</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 中文资讯 -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">📰</span>
+                    <h2 class="section-title">中文AI资讯</h2>
+                </div>
+                <div class="resource-grid">
+                    <a href="https://www.qbitai.com/" class="resource-item" target="_blank" data-category="news">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF6B6B'><path d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z'/></svg>" class="resource-icon" alt="量子位">
+                        <div class="resource-info">
+                            <div class="resource-name">量子位</div>
+                            <div class="resource-desc">专业AI新闻和深度报道</div>
+                        </div>
+                    </a>
+                    <a href="https://www.jiqizhixin.com/" class="resource-item" target="_blank" data-category="news">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234ECDC4'><path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/></svg>" class="resource-icon" alt="机器之心">
+                        <div class="resource-info">
+                            <div class="resource-name">机器之心</div>
+                            <div class="resource-desc">AI前沿技术和学术动态</div>
+                        </div>
+                    </a>
+                    <a href="https://www.jiqizhixin.com/" class="resource-item" target="_blank" data-category="news">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF8E53'><path d='M9 11H7v9c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-4h2v4c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-9h-2v7h-2v-4c0-.55-.45-1-1-1h-2V9H9v2z'/></svg>" class="resource-icon" alt="新智源">
+                        <div class="resource-info">
+                            <div class="resource-name">新智源</div>
+                            <div class="resource-desc">AI产业资讯和政策解读</div>
+                        </div>
+                    </a>
+                    <a href="https://kazike.com/" class="resource-item" target="_blank" data-category="tools">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23A78BFA'><path d='M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z'/></svg>" class="resource-icon" alt="卡兹克">
+                        <div class="resource-info">
+                            <div class="resource-name">卡兹克</div>
+                            <div class="resource-desc">AI工具推荐和评测</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 英文资源 -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">🌐</span>
+                    <h2 class="section-title">英文前沿资源</h2>
+                </div>
+                <div class="resource-grid">
+                    <a href="https://twitter.com/OpenAI" class="resource-item" target="_blank" data-category="social">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231DA1F2'><path d='M23.32 4.56c-.85.37-1.78.63-2.75.74.99-.59 1.75-1.53 2.11-2.65-.93.55-1.96.95-3.06 1.17-.88-.94-2.13-1.53-3.51-1.53-2.66 0-4.81 2.16-4.81 4.81 0 .38.04.75.13 1.1-4-.2-7.57-2.11-9.95-5.02-.42.72-.66 1.56-.66 2.46 0 1.67.85 3.14 2.14 4-.79-.02-1.53-.24-2.18-.6v.06c0 2.33 1.66 4.28 3.86 4.72-.4.11-.83.17-1.27.17-.31 0-.62-.03-.92-.08.62 1.94 2.42 3.35 4.55 3.39-1.67 1.31-3.77 2.09-6.05 2.09-.39 0-.78-.02-1.17-.07 2.18 1.4 4.77 2.21 7.55 2.21 9.06 0 14.01-7.5 14.01-14.01 0-.21 0-.42-.01-.63.96-.69 1.8-1.56 2.46-2.55z'/></svg>" class="resource-icon" alt="OpenAI">
+                        <div class="resource-info">
+                            <div class="resource-name">OpenAI Twitter</div>
+                            <div class="resource-desc">ChatGPT官方最新动态</div>
+                        </div>
+                    </a>
+                    <a href="https://twitter.com/AnthropicAI" class="resource-item" target="_blank" data-category="social">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23CD853F'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z'/></svg>" class="resource-icon" alt="Claude">
+                        <div class="resource-info">
+                            <div class="resource-name">Claude (Anthropic)</div>
+                            <div class="resource-desc">Claude AI最新进展</div>
+                        </div>
+                    </a>
+                    <a href="https://twitter.com/midjourney" class="resource-item" target="_blank" data-category="social">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF69B4'><path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/></svg>" class="resource-icon" alt="Midjourney">
+                        <div class="resource-info">
+                            <div class="resource-name">Midjourney</div>
+                            <div class="resource-desc">AI绘画领域的领导者</div>
+                        </div>
+                    </a>
+                    <a href="https://twitter.com/sama" class="resource-item" target="_blank" data-category="social">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300CED1'><path d='M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 1L13.5 2.5L16.17 5.17L10.5 10.84L16.83 17.17L18.5 15.5L21 18V16H19L17.5 14.5L21 11V9ZM1 18H3L4.5 16.5L1 13H3V11L8 16L1 23V21H3L1 18Z'/></svg>" class="resource-icon" alt="Sam Altman">
+                        <div class="resource-info">
+                            <div class="resource-name">Sam Altman</div>
+                            <div class="resource-desc">OpenAI CEO的思考与见解</div>
+                        </div>
+                    </a>
+                    <a href="https://twitter.com/karpathy" class="resource-item" target="_blank" data-category="social">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2332CD32'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/></svg>" class="resource-icon" alt="Andrej Karpathy">
+                        <div class="resource-info">
+                            <div class="resource-name">Andrej Karpathy</div>
+                            <div class="resource-desc">深度学习专家的技术分享</div>
+                        </div>
+                    </a>
+                    <a href="https://www.therundown.ai/" class="resource-item" target="_blank">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FFD700'><path d='M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z'/></svg>" class="resource-icon" alt="Rundown AI">
+                        <div class="resource-info">
+                            <div class="resource-name">Rundown AI Newsletter</div>
+                            <div class="resource-desc">每日AI新闻精选</div>
+                        </div>
+                    </a>
+                    <a href="https://every.to/" class="resource-item" target="_blank">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FFA500'><path d='M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z'/></svg>" class="resource-icon" alt="Every">
+                        <div class="resource-info">
+                            <div class="resource-name">Every Newsletter</div>
+                            <div class="resource-desc">深度商业和技术分析</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 播客推荐 -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">🎧</span>
+                    <h2 class="section-title">精选播客</h2>
+                </div>
+                <div class="resource-grid">
+                    <a href="#" class="resource-item" onclick="searchPodcast('AI炼金术')">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23E74C3C'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z'/></svg>" class="resource-icon" alt="AI炼金术">
+                        <div class="resource-info">
+                            <div class="resource-name">AI炼金术</div>
+                            <div class="resource-desc">AI技术深度解析</div>
+                        </div>
+                    </a>
+                    <a href="#" class="resource-item" onclick="searchPodcast('晚点聊 late talk')">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239B59B6'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z'/></svg>" class="resource-icon" alt="晚点聊">
+                        <div class="resource-info">
+                            <div class="resource-name">晚点聊 Late Talk</div>
+                            <div class="resource-desc">科技商业观察</div>
+                        </div>
+                    </a>
+                    <a href="#" class="resource-item" onclick="searchPodcast('十字路口')">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233498DB'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z'/></svg>" class="resource-icon" alt="十字路口">
+                        <div class="resource-info">
+                            <div class="resource-name">十字路口</div>
+                            <div class="resource-desc">前沿科技讨论</div>
+                        </div>
+                    </a>
+                    <a href="#" class="resource-item" onclick="searchPodcast('硅谷101')">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2327AE60'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z'/></svg>" class="resource-icon" alt="硅谷101">
+                        <div class="resource-info">
+                            <div class="resource-name">硅谷101</div>
+                            <div class="resource-desc">硅谷创投生态</div>
+                        </div>
+                    </a>
+                    <a href="https://www.lennysnewsletter.com/podcast" class="resource-item" target="_blank">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23F39C12'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z'/></svg>" class="resource-icon" alt="Lenny's Podcast">
+                        <div class="resource-info">
+                            <div class="resource-name">Lenny's Podcast</div>
+                            <div class="resource-desc">产品和增长策略</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- AI工具发现平台 -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">🛠️</span>
+                    <h2 class="section-title">AI工具发现平台</h2>
+                </div>
+                <div class="resource-grid">
+                    <a href="https://www.aigc.cn/" class="resource-item" target="_blank" data-category="tools">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF6B6B'><path d='M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm5-15.5L16.5 7 15 5.5 17.5 3 20 5.5 18.5 7 17 5.5z'/></svg>" class="resource-icon" alt="AIGC导航">
+                        <div class="resource-info">
+                            <div class="resource-name">AIGC导航</div>
+                            <div class="resource-desc">国内AI工具大全</div>
+                        </div>
+                    </a>
+                    <a href="https://www.lingdongxiashou.com/" class="resource-item" target="_blank" data-category="tools">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234ECDC4'><path d='M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6h-5.6z'/></svg>" class="resource-icon" alt="灵动写手">
+                        <div class="resource-info">
+                            <div class="resource-name">灵动写手</div>
+                            <div class="resource-desc">AI写作工具推荐</div>
+                        </div>
+                    </a>
+                    <a href="https://www.futurepedia.io/" class="resource-item" target="_blank" data-category="tools">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236C5CE7'><path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/></svg>" class="resource-icon" alt="FuturePedia">
+                        <div class="resource-info">
+                            <div class="resource-name">FuturePedia</div>
+                            <div class="resource-desc">全球AI工具目录</div>
+                        </div>
+                    </a>
+                    <a href="https://www.producthunt.com/" class="resource-item" target="_blank" data-category="tools">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF8E53'><path d='M13.5 2c-5.7 0-10.3 4.6-10.3 10.3S7.8 22.6 13.5 22.6 23.8 18 23.8 12.3 19.2 2 13.5 2zm0 18.6c-4.6 0-8.3-3.7-8.3-8.3s3.7-8.3 8.3-8.3 8.3 3.7 8.3 8.3-3.7 8.3-8.3 8.3z'/></svg>" class="resource-icon" alt="Product Hunt">
+                        <div class="resource-info">
+                            <div class="resource-name">Product Hunt</div>
+                            <div class="resource-desc">最新产品发现平台</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 每日检查清单 -->
+    <div class="checklist">
+        <button class="checklist-toggle" onclick="toggleChecklist()">📋 今日学习清单</button>
+        <div class="checklist-items">
+            <div class="checklist-item">
+                <input type="checkbox" id="news-check">
+                <label for="news-check">浏览AI新闻</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="twitter-check">
+                <label for="twitter-check">查看Twitter动态</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="newsletter-check">
+                <label for="newsletter-check">阅读Newsletter</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="podcast-check">
+                <label for="podcast-check">收听播客</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="tools-check">
+                <label for="tools-check">探索新工具</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>🚀 每日坚持，保持AI前沿 | 最后更新: <span id="last-update"></span></p>
+    </div>
+
+    <script>
+        // 主题切换
+        function toggleTheme() {
+            const body = document.body;
+            const themeToggle = document.querySelector('.theme-toggle');
+            
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.setAttribute('data-theme', 'light');
+                themeToggle.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeToggle.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // 检查清单
+        function toggleChecklist() {
+            const checklist = document.querySelector('.checklist');
+            checklist.classList.toggle('active');
+        }
+
+        function resetChecklist() {
+            const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            localStorage.removeItem('checklist');
+        }
+
+        // 快速操作
+        function openAllNews() {
+            const newsLinks = [
+                'https://www.qbitai.com/',
+                'https://www.jiqizhixin.com/',
+                'https://www.jiqizhixin.com/'
+            ];
+            newsLinks.forEach(link => window.open(link, '_blank'));
+        }
+
+        function openAllTools() {
+            const toolLinks = [
+                'https://www.aigc.cn/',
+                'https://www.futurepedia.io/',
+                'https://www.producthunt.com/'
+            ];
+            toolLinks.forEach(link => window.open(link, '_blank'));
+        }
+
+        function openAllSocial() {
+            const socialLinks = [
+                'https://twitter.com/OpenAI',
+                'https://twitter.com/AnthropicAI',
+                'https://twitter.com/sama',
+                'https://twitter.com/karpathy'
+            ];
+            socialLinks.forEach(link => window.open(link, '_blank'));
+        }
+
+        function searchPodcast(podcastName) {
+            const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(podcastName + ' 播客')}`;
+            window.open(searchUrl, '_blank');
+        }
+
+        // 保存和恢复状态
+        function saveState() {
+            const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+            const checklist = {};
+            checkboxes.forEach(checkbox => {
+                checklist[checkbox.id] = checkbox.checked;
+            });
+            localStorage.setItem('checklist', JSON.stringify(checklist));
+        }
+
+        function loadState() {
+            // 恢复主题
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.body.setAttribute('data-theme', savedTheme);
+                document.querySelector('.theme-toggle').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+            }
+
+            // 恢复检查清单
+            const savedChecklist = localStorage.getItem('checklist');
+            if (savedChecklist) {
+                const checklist = JSON.parse(savedChecklist);
+                Object.keys(checklist).forEach(id => {
+                    const checkbox = document.getElementById(id);
+                    if (checkbox) {
+                        checkbox.checked = checklist[id];
+                    }
+                });
+            }
+        }
+
+        // 更新时间
+        function updateLastModified() {
+            const now = new Date();
+            const formatted = now.toLocaleDateString('zh-CN') + ' ' + now.toLocaleTimeString('zh-CN');
+            document.getElementById('last-update').textContent = formatted;
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            loadState();
+            updateLastModified();
+
+            // 保存状态
+            document.querySelectorAll('.checklist input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', saveState);
+            });
+
+            // 添加一些动画效果
+            const sections = document.querySelectorAll('.section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                    }
+                });
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+
+        // 添加CSS动画
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html> 
